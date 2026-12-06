@@ -2,7 +2,7 @@
 
 How large were the transfers in a day of Bitcoin activity, and which transfers dominate an hourly network? This project lets data analysts examine those questions with a PySpark notebook and a Flask graph explorer.
 
-**20 October 2019.** The saved notebook counts **575,632 transaction rows** and finds a maximum of **19,014,727,222,527 satoshis** in the daily snapshot. The aggregation reads `VALUE_SATOSHI` directly. [Inspect the notebook and its saved outputs](Firas.ipynb) or [view the Lorenz curve](static/assets/images/section2/image2.png).
+**20 October 2019.** The saved notebook counts **575,632 transaction rows** and finds a maximum of **19,014,727,222,527 satoshis** in the daily snapshot. The aggregation reads `VALUE_SATOSHI` directly. [Inspect the notebook and its saved outputs](Firas.ipynb).
 
 To check the maximum against the small JSON export from the repository root, run this with Python. It reads ten exported rows. Recomputing the full daily count requires the daily Parquet snapshot.
 
@@ -11,6 +11,10 @@ python -c "import json, pathlib; p = next(pathlib.Path('Test').rglob('part-*.jso
 ```
 
 Expected output: `19014727222527`.
+
+![Cumulative net balance across addresses in the daily snapshot](static/assets/images/section2/image2.png)
+
+The notebook sorts addresses by their net balance in the snapshot. The diagonal shows how the curve would look if every address contributed equally.
 
 ## Explore an hour in the web app
 
