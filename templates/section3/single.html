@@ -676,7 +676,7 @@ document.getElementById('analysis-form')?.addEventListener('submit', function() 
 });
 
 // Simple table filtering
-document.getElementById('transactions-filter').addEventListener('input', function() {
+document.getElementById('transactions-filter')?.addEventListener('input', function() {
     const filter = this.value.toLowerCase();
     const rows = document.querySelectorAll('#transactions-table tbody tr');
     
@@ -687,15 +687,15 @@ document.getElementById('transactions-filter').addEventListener('input', functio
 });
 
 // Advanced search functionality
-document.getElementById('advanced-search-btn').addEventListener('click', function() {
+document.getElementById('advanced-search-btn')?.addEventListener('click', function() {
     document.getElementById('advanced-search-modal').style.display = 'block';
 });
 
-document.getElementById('cancel-search-btn').addEventListener('click', function() {
+document.getElementById('cancel-search-btn')?.addEventListener('click', function() {
     document.getElementById('advanced-search-modal').style.display = 'none';
 });
 
-document.getElementById('search_type').addEventListener('change', function() {
+document.getElementById('search_type')?.addEventListener('change', function() {
     const searchType = this.value;
     
     // Hide all groups first
@@ -725,7 +725,7 @@ document.getElementById('search_type').addEventListener('change', function() {
     }
 });
 
-document.getElementById('perform-search-btn').addEventListener('click', async function() {
+document.getElementById('perform-search-btn')?.addEventListener('click', async function() {
     const date = document.getElementById('date').value;
     const hour = document.getElementById('hour').value;
     const searchType = document.getElementById('search_type').value;

@@ -1,74 +1,43 @@
-# Projet d'Analyse et de Visualisation des Transactions Bitcoin
+# Exploring Bitcoin transaction flows
 
-Ce projet est une application web interactive permettant d'explorer et d'analyser les réseaux de transactions Bitcoin à travers différentes résolutions temporelles. Il s'appuie sur des technologies modernes pour fournir des visualisations dynamiques et des analyses approfondies des données.
+This project helps data analysts explore the Bitcoin payment network at two scales: a Flask app for one hour and a PySpark notebook for one day.
 
-[📄 Télécharger le PDF de Présentation] (./Projet_Bitocin_Diapo.pdf)
-[📄 Télécharger le PDF du Rapport] (./Rapportindividuellifprojet_SAIBI_MOHAMED.pdf)
+**Try one real hour.** For **23 September 2017, 06:00**, the explorer loads **17,017 payment edges** connecting **10,475 nodes**. It ranks the edges by value and draws the largest 1,000. [Run this example](#run-the-hourly-explorer) or [inspect the daily notebook](Firas.ipynb).
 
+## Run the hourly explorer
 
-## Fonctionnalités
+From the repository root, activate a Python virtual environment and run:
 
-- **Analyse à un Moment Donné** : Explorez la structure du réseau Bitcoin pour une date et une heure spécifiques.
-- **Analyse Comparative** : Comparez les états du réseau entre deux points temporels pour identifier les changements.
-- **Visualisation Interactive** : Graphiques interactifs permettant d'explorer les nœuds et les transactions.
-- **Statistiques Détaillées** : Affichez des métriques telles que le nombre total de nœuds, de transactions, et les flux de valeur.
-- **Détection de Communautés** : Analysez les clusters de transactions pour comprendre la structure du réseau.
-- **Recherche Avancée** : Recherchez des nœuds ou des communautés spécifiques et examinez leurs interactions.
+```sh
+python -m pip install -r requirements-web.txt
+python examples/fetch_hour.py
+python app.py
+```
 
+Open the [single-hour explorer](http://127.0.0.1:5000/single), enter **2017-09-23**, select **06:00** and click **Analyze Network**. The total value displayed for that hour is **5,307,936,575,601 satoshis**. The graph shows the highest-value edges, so smaller payments are underrepresented. Summary statistics use the full hour.
 
-## Prérequis
+The setup script reads the first 2 MiB of the published archive, checks the SHA-256 digest and places one Parquet file in `data/SNAPSHOT/EDGES/hour/`. It requires internet access on the first run. For additional hours, keep the original filenames in the same directory. [ORBITAAL data and authors](https://zenodo.org/records/12581515) · [Graph implementation](core/section3/route_section3.py)
 
-- **Python 3.8+**
-- **Node.js** (pour les dépendances front-end si nécessaire)
-- **Dépendances Python** : Installées via `requirements.txt`
-- **Les fichiers parquets** : Pour que le projet fonctionne, vous devez au minimum avoir extraie le dataframe snapshots hour dans le dossier data à la racine.
+## Inspect the saved daily analysis
 
-## Fichier d'analyse exploratoire et Identification des Acteurs (Firas.ipynb)
- Fichier qui contient les resultats de la section 2 (a savoir) 
- - **Analyse exploratoire** :
-   - Etude sur les transaction d'une journée 
-   - top senders/recivers 
-   - Repartition des bitcoins
-   - Net Balance pour chaque addresse
+For **20 October 2019**, the notebook counts **575,632 snapshot rows**. Its largest edge has a value of **19,014,727,222,527 satoshis**. Snapshot rows can aggregate multiple payments between a pair of nodes over the time window.
 
--  **Etude des Acteurs**    : 
-   - Mise en place des profiles 
-   - Donner une etiquette a chaque profile 
-   - Etude approfondi des Acteur (Avec profile) :
-      - Interactions 
-      - Transaction moyenne pour chaque profile 
-      - Transaction atypique.
-### NB il faut telecharger un fichier SNAPSHOT de "jour" 
+To check the maximum against the ten-row export with Python alone:
 
+```sh
+python -c "import json, pathlib; p = next(pathlib.Path('Test').rglob('part-*.json')); print(max(json.loads(line)['VALUE_SATOSHI'] for line in p.open()))"
+```
 
-## Installation
+Expected output: `19014727222527`.
 
-1. Clonez le dépôt :
+![Cumulative net flow among the top 100 node IDs by daily net flow](static/assets/images/section2/image2.png)
 
-   ```bash
-   git clone https://forge.univ-lyon1.fr/p2100030/projet_kafka.git
-   cd projet_kafka
+The curve covers the **100 highest net flows** in the notebook's filtered daily snapshot. For each node the notebook subtracts the amount sent from the amount received during that day. This measures a flow over a time window.
 
-2. Créez et activez un environnement virtuel (recommandé) :
+## Reproducing the notebook
 
-   ```bash
-   python -m venv env
-   source env/bin/activate  # Sur Windows : env\Scripts\activate
+Run `python -m pip install -r requirements-notebook.txt` in an environment with Java compatible with your PySpark version, then `python -m jupyterlab Firas.ipynb` from the repository root. Read the cells in order. The input-path cell names five required Parquet inputs: day and year snapshots, the stream graph, the node table and a project-specific instances file. The hourly example supplies a separate dataset.
 
-3. Installler les dépendances :
-   
-   ```bash
-   pip install -r requirements.txt
+The last dashboard uses the profiled transactions from the earlier Spark cells when the optional legacy export `data/fichier.csv/fichier1.csv` is absent. The saved figures and tables remain available for review without these inputs.
 
-4. Telecharger au minimum le dataset hour et l'extraire dans le dossier data, on obtient :
-   
-   ```kotlin
-   data/
-   ├── SNAPSHOT/
-       └── EDGES/
-            └── hour/ *.parquet
-
-5. Lancer l'application et ouvrir la [page](http://127.0.0.1:5000) :
-   
-   ```bash
-   python3 app.py
+[Project presentation](projet_bitcoin_diapo.pdf) · [Individual report](Rapportindividuellifprojet_SAIBI_MOHAMED.pdf) · [Graph pipeline](Diagram.md)
