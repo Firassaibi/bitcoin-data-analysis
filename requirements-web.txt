@@ -1,0 +1,7 @@
+flask
+
+# Section Ahmed
+polars-lts-cpu
+networkx
+pyvis
+python-louvain

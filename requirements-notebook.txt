@@ -1,0 +1,11 @@
+-r requirements.txt
+jupyterlab
+pandas
+numpy
+matplotlib
+scipy
+pyarrow
+seaborn
+plotly
+dash
+dash-bootstrap-components

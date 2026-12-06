@@ -369,7 +369,7 @@ def register_context(app):
 
             # Generate community-only view
             comm_filename = f"comm_{comm_id}_{datetime.now().strftime('%Y%m%d%H%M%S')}.html"
-            comm_net = Network(height="400px", width="400px", directed=True, notebook=False)
+            comm_net = Network(height="400px", width="400px", directed=True, notebook=False, cdn_resources="in_line")
             
             for node in members:
                 title = f"Node {node}\nCommunity: {comm_id}"
@@ -458,7 +458,7 @@ def register_context(app):
             src, dst, satoshi, usd = row
             G.add_edge(str(src), str(dst), weight=satoshi, usd=usd)
         
-        net = Network(height="900px", width="100%", directed=True, notebook=False)
+        net = Network(height="900px", width="100%", directed=True, notebook=False, cdn_resources="in_line")
         
         top_both = set(str(x) for x in spender_ids) & set(str(x) for x in receiver_ids)
         top_spenders_only = set(str(x) for x in spender_ids) - top_both
@@ -553,7 +553,7 @@ def register_context(app):
                 try:
                     search_node = str(int(search_query))
                     if search_node in G.nodes():
-                        return generate_search_view(Network(height="900px", width="100%", directed=True, notebook=False), 
+                        return generate_search_view(Network(height="900px", width="100%", directed=True, notebook=False, cdn_resources="in_line"),
                                                 G, communities, search_node, spender_ids, receiver_ids, community_view)
                 except ValueError:
                     pass
@@ -569,7 +569,7 @@ def register_context(app):
             return None, None
 
     def generate_community_view(G, communities, spender_ids, receiver_ids):
-        net = Network(height="900px", width="100%", directed=True, notebook=False)
+        net = Network(height="900px", width="100%", directed=True, notebook=False, cdn_resources="in_line")
         
         # Group nodes by community
         community_nodes = defaultdict(list)
@@ -609,7 +609,7 @@ def register_context(app):
         return filename, communities
 
     def generate_community_subgraph(G, communities, comm_id, spender_ids, receiver_ids):
-        net = Network(height="900px", width="100%", directed=True, notebook=False)
+        net = Network(height="900px", width="100%", directed=True, notebook=False, cdn_resources="in_line")
         
         # Get community members
         members = [n for n, c in communities.items() if c == comm_id]
@@ -650,7 +650,7 @@ def register_context(app):
         if graph_df is None or graph_df.is_empty():
             return None
             
-        net = Network(height="700px", width="100%", directed=True, notebook=False)
+        net = Network(height="700px", width="100%", directed=True, notebook=False, cdn_resources="in_line")
         
         top_both = set(str(x) for x in spender_ids) & set(str(x) for x in receiver_ids)
         top_spenders_only = set(str(x) for x in spender_ids) - top_both

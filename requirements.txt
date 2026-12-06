@@ -1,10 +1,2 @@
-# Web and parquet
-flask
+-r requirements-web.txt
 pyspark
-
-
-# Section Ahmed
-polars-lts-cpu
-networkx
-pyvis
-python-louvain
